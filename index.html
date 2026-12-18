@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nisyə Dəftəri — borcları unutmayın</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="brand">Nisyə Dəftəri</p>
+  <h1>Kim sizə nə qədər borcludur?</h1>
+  <p class="total" id="total">0 ₼</p>
+  <p class="sub" id="sub"></p>
+</header>
+<main>
+  <section aria-labelledby="f-h">
+    <h2 id="f-h">Gələn 4 həftədə gözlənilən pul</h2>
+    <ol id="forecast" class="bars"></ol>
+    <p class="note" id="fnote"></p>
+  </section>
+
+  <section>
+    <h2>Yeni qeyd</h2>
+    <form id="add">
+      <label>Müştəri<input name="name" list="names" required autocomplete="off" maxlength="60"></label>
+      <datalist id="names"></datalist>
+      <label>Telefon (istəyə bağlı)<input name="phone" type="tel" placeholder="050 123 45 67"></label>
+      <label>Məbləğ, ₼<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required></label>
+      <label>Qaytarma tarixi<input name="due" type="date"></label>
+      <div class="row">
+        <button name="type" value="debt">Borc yaz</button>
+        <button name="type" value="pay" class="ghost">Ödəniş aldım</button>
+      </div>
+    </form>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Müştərilər</h2>
+    <input id="q" type="search" placeholder="Ad axtar" aria-label="Ad axtar">
+    <ul id="list"></ul>
+  </section>
+
+  <section class="tools">
+    <button id="export" class="ghost">Ehtiyat nüsxə endir</button>
+    <label class="file">Nüsxəni geri yüklə<input id="import" type="file" accept=".json,application/json"></label>
+    <button id="demo" class="ghost">Nümunə ilə bax</button>
+    <p class="note">Məlumat yalnız bu telefonun brauzerində saxlanır, heç yerə göndərilmir. Brauzer yaddaşı silinsə itər, ona görə ehtiyat nüsxə endirin. Bu, vergi və ya mühasibat uçotu deyil.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
